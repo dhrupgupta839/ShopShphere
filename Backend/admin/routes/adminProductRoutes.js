@@ -8,10 +8,11 @@ const upload = require("../../middleware/upload");
 const {
     createProduct,
     dltProduct,
-    updateProduct
+    updateProduct,
+    addMultipleProducts,
 } = require("../controllers/adminProductController");
 
-
+router.post("/add-multiple", authMiddleware, roleMiddleware("admin"), upload.array("images",10), addMultipleProducts);
 router.post("/add", authMiddleware, roleMiddleware("admin"), upload.single("image"), createProduct);
 router.put("/update/:id", authMiddleware, roleMiddleware("admin"), updateProduct);
 router.delete("/delete/:id", authMiddleware, roleMiddleware("admin"), dltProduct);
