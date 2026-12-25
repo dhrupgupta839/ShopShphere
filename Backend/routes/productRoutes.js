@@ -3,9 +3,8 @@ const router = express.Router();
 
 const {getSingleProduct,getAllProducts} = require("../controllers/productController");
 
-router.get("/:id", getSingleProduct);
 router.get("/getAllproduct",getAllProducts)
-
+router.get("/:id", getSingleProduct);
 
 
 module.exports = router;
